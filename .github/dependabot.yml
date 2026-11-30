@@ -1,0 +1,7 @@
+# Mantiene al día las acciones fijadas por SHA en los flujos (llegan como PR revisable).
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
