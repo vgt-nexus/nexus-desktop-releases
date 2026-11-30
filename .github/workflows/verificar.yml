@@ -1,0 +1,32 @@
+# En cada PR y en cada cambio de main: la rama solo tiene archivos permitidos,
+# nada con forma de secreto, y los scripts pasan shellcheck.
+name: Verificar rama
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verificar-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verificar:
+    name: verificar
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Archivos permitidos y sin secretos
+        run: bash scripts/verificar-arbol.sh
+      - name: Scripts sin errores (shellcheck)
+        run: shellcheck scripts/*.sh
+      - name: Reglas en JSON válido
+        run: for f in .github/rulesets/*.json; do jq empty "$f"; done

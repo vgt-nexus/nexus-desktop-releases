@@ -1,0 +1,45 @@
+# Este repositorio solo guarda documentación, scripts y configuración.
+# Los instaladores se suben como archivos de una versión (Releases), nunca a la rama.
+
+# Instaladores y firmas
+*.exe
+*.msi
+*.msix
+*.dmg
+*.pkg
+*.AppImage
+*.deb
+*.rpm
+*.apk
+*.aab
+*.zip
+*.sig
+SHA256SUMS.txt
+dist/
+release/
+
+# Claves, certificados y secretos (nunca en GitHub)
+*.key
+*.pem
+*.p8
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.mobileprovision
+*.priv
+*privada*
+*private*
+.env
+.env.*
+google-services.json
+GoogleService-Info.plist
+credenciales*.json
+
+# Notas de versión de trabajo
+notas.md
+
+# Sistema
+.DS_Store
+Thumbs.db
+desktop.ini

@@ -1,0 +1,2 @@
+# Saltos de línea LF en todas las máquinas (los scripts corren en Linux en GitHub).
+* text=auto eol=lf
